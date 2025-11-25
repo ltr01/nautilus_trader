@@ -34,7 +34,7 @@ from nautilus_trader.persistence.wranglers import BarDataWrangler
 from nautilus_trader.test_kit.providers import TestInstrumentProvider
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # It prevents code from running when you only want to import functions/classes from the file; It's a best practice for making Python files that can be both executed and imported
     # Step 1: Configure and create backtest engine
     engine_config = BacktestEngineConfig(
         trader_id=TraderId("BACKTEST_TRADER-001"),
@@ -68,7 +68,7 @@ if __name__ == "__main__":
     # ------------------------------------------------------------------------------------------
 
     # Step 4a: Load bar data from CSV file -> into pandas DataFrame
-    csv_file_path = r"6EH4.XCME_1min_bars.csv"
+    csv_file_path = r"6EH4.XCME_1min_bars.csv"  # r"..." - raw string; Treats backslashes \ in path as literal characters, not escape sequences
     df = pd.read_csv(csv_file_path, sep=";", decimal=".", header=0, index_col=False)
 
     # Step 4b: Restructure DataFrame into required structure, that can be passed `BarDataWrangler`
@@ -109,3 +109,4 @@ if __name__ == "__main__":
 
     # Step 7: Release system resources
     engine.dispose()
+

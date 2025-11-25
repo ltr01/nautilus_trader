@@ -1,0 +1,1 @@
+yf_data folder was created by me to get the data from yahoo finance

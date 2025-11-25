@@ -1,0 +1,4 @@
+this data folder is created by me
+it has copies of parquet files from the market scanner folder
+maybe it's too much to have same data in 3 places: market scanner, here and in nautilus catalog
+maybe convert directly from market scanner to catalog
