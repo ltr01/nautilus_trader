@@ -22,7 +22,7 @@ from nautilus_trader.config import LiveExecEngineConfig
 from nautilus_trader.config import LoggingConfig
 from nautilus_trader.config import TradingNodeConfig
 from nautilus_trader.live.node import TradingNode
-from nautilus_trader.model.enums import BookType
+from nautilus_trader.model.data import BarType
 from nautilus_trader.model.identifiers import InstrumentId
 from nautilus_trader.model.identifiers import TraderId
 from nautilus_trader.test_kit.strategies.tester_data import DataTester
@@ -34,6 +34,17 @@ from nautilus_trader.test_kit.strategies.tester_data import DataTesterConfig
 
 # *** THIS INTEGRATION IS STILL UNDER CONSTRUCTION. ***
 # *** CONSIDER IT TO BE IN AN UNSTABLE BETA PHASE AND EXERCISE CAUTION. ***
+
+instrument_ids = [
+    InstrumentId.from_str("BTC-USD-PERP.HYPERLIQUID"),
+    InstrumentId.from_str("ETH-USD-PERP.HYPERLIQUID"),
+    InstrumentId.from_str("HYPE-USDC-SPOT.HYPERLIQUID"),
+]
+
+bar_types = [
+    BarType.from_str("BTC-USD-PERP.HYPERLIQUID-1-MINUTE-LAST-EXTERNAL"),
+    BarType.from_str("HYPE-USDC-SPOT.HYPERLIQUID-1-MINUTE-LAST-EXTERNAL"),
+]
 
 if __name__ == "__main__":
     # Configure the trading node
@@ -61,11 +72,18 @@ if __name__ == "__main__":
     node = TradingNode(config=config_node)
 
     # Configure your strategy
-    strat_config = DataTesterConfig(
-        instrument_ids=[InstrumentId.from_str("ETH-USD.HYPERLIQUID")],
+    config_strat = DataTesterConfig(
+        instrument_ids=instrument_ids,
+        bar_types=bar_types,
+        # subscribe_book_at_interval=True,
+        # book_interval_ms=10,
+        # subscribe_quotes=True,
         subscribe_trades=True,
-        subscribe_bars=True,
-        book_type=BookType.L2_MBP,
+        subscribe_mark_prices=True,
+        subscribe_index_prices=True,
+        subscribe_funding_rates=True,
+        # subscribe_bars=True,
+        # request_bars=True,
     )
     # Instantiate your strategy
     strategy = DataTester(config=strat_config)
